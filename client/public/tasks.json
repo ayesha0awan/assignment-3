@@ -1,0 +1,7 @@
+[
+  {"title":"Read chapter","priority":"high","done":false},
+  {"title":"Review notes","priority":"medium","done":false},
+  {"title":"Organize desk","priority":"low","done":true},
+  {"title":"Finish slides","priority":"high","done":false},
+  {"title":"Practice JavaScript","priority":"medium","done":false}
+]

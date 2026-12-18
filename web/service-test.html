@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>TaskService checks</title></head>
+<body><h1>TaskService checks</h1><ul id="results"></ul>
+<script type="module">
+import { MemoryStorage } from './repo.js';
+import { TaskService, NotFoundError, ValidationError } from './taskService.js';
+const service = new TaskService(new MemoryStorage(), { maxTasks: 3 });
+function check(name, fn) {
+  const li = document.createElement('li');
+  try { if (!fn()) throw new Error(); li.textContent = 'PASS: ' + name; }
+  catch { li.textContent = 'FAIL: ' + name; }
+  document.querySelector('#results').append(li);
+}
+function throws(fn, type) { try { fn(); return false; } catch (e) { return e instanceof type; } }
+check('Starts empty', () => service.getAll().length === 0);
+check('Add task', () => service.add({ title: 'Study', priority: 'high' }).id === 1);
+check('Find task', () => service.getById(1).title === 'Study');
+check('Missing task', () => throws(() => service.getById(99), NotFoundError));
+check('Invalid title', () => throws(() => service.add({ title: 'ab', priority: 'low' }), ValidationError));
+check('Partial update', () => service.update(1, { done: true }).done);
+check('Fill limit', () => {
+  service.add({ title: 'Read', priority: 'low' });
+  service.add({ title: 'Write', priority: 'medium' });
+  return service.getAll().length === 3;
+});
+check('Limit enforced', () => throws(() => service.add({ title: 'Extra', priority: 'low' }), Error));
+check('Remove task', () => service.remove(1) && service.getAll().length === 2);
+</script></body></html>

@@ -1,0 +1,19 @@
+body { background: #f4f6fa; color: #202b40; }
+.site-header { position: sticky; top: 0; z-index: 10; }
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 260px;
+  background: #e1eaff;
+  border-radius: 16px;
+  padding: 24px;
+}
+.hero h1::after { content: ""; display: block; height: 4px; background: #356ae6; border-radius: 4px; }
+.feature { transition: transform .2s, box-shadow .2s; }
+.feature:hover { transform: translateY(-4px); box-shadow: 0 6px 16px #233b6525; }
+.sample-image { filter: grayscale(1); transition: filter .2s; }
+.sample-image:hover { filter: grayscale(0); }
+.done { text-decoration: line-through; color: #657084; }
